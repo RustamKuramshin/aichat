@@ -1,0 +1,8 @@
+.wrapper{padding:12px;border-top:1px solid color-mix(in oklab, var(--outline), transparent 60%);background:linear-gradient(180deg,color-mix(in oklab, var(--surface), white 2%),color-mix(in oklab, var(--surface), black 4%))}
+.modes{display:flex;gap:8px;align-items:center;margin:0 0 8px 0}
+.mode,.modeActive{display:inline-flex;gap:8px;align-items:center;height:32px;padding:0 10px;border-radius:10px;border:1px solid color-mix(in oklab, var(--outline), transparent 60%);background:linear-gradient(180deg,color-mix(in oklab, var(--surface), white 3%),color-mix(in oklab, var(--surface), black 6%));color:var(--text-secondary)}
+.modeActive{color:var(--text-primary);border-color:color-mix(in oklab, var(--outline), transparent 35%);background:linear-gradient(180deg,color-mix(in oklab, var(--surface), white 6%),color-mix(in oklab, var(--surface), black 3%))}
+.inputArea{display:flex;gap:8px;align-items:flex-end}
+textarea{flex:1;resize:none;max-height:160px;min-height:44px;padding:12px 12px;border-radius:12px;border:1px solid color-mix(in oklab, var(--outline), transparent 55%);background:linear-gradient(180deg,color-mix(in oklab, var(--surface), white 2%),color-mix(in oklab, var(--surface), black 6%));color:var(--text-primary)}
+.send{height:44px;width:44px;border-radius:12px;border:1px solid color-mix(in oklab, var(--outline), transparent 55%);background:linear-gradient(180deg,#4f46e5,#0ea5e9);color:white;box-shadow:0 6px 16px color-mix(in oklab,#0ea5e9, transparent 70%)}
+.send:disabled{opacity:.6}

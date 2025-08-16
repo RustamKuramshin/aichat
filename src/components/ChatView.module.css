@@ -1,0 +1,12 @@
+.container{flex:1;overflow:auto;padding:24px;display:flex;flex-direction:column;gap:14px}
+.hero{margin:auto;color:var(--text-secondary);text-align:center;max-width:600px;font-size:16px}
+.userRow,.assistantRow{display:flex;gap:10px;align-items:flex-start}
+.avatar{height:28px;width:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,color-mix(in oklab, var(--surface), white 6%),color-mix(in oklab, var(--surface), black 10%));border:1px solid color-mix(in oklab, var(--outline), transparent 50%);color:var(--text-secondary)}
+.bubble{max-width:860px;padding:12px 14px;border-radius:14px;border:1px solid color-mix(in oklab, var(--outline), transparent 55%);background:linear-gradient(180deg,color-mix(in oklab, var(--surface), white 2%),color-mix(in oklab, var(--surface), black 6%));box-shadow:0 1px 0 color-mix(in oklab, #000, transparent 88%) inset}
+.userRow .bubble{background:linear-gradient(180deg,color-mix(in oklab, var(--surface), white 5%),color-mix(in oklab, var(--surface), black 4%))}
+.markdown{line-height:1.6}
+.markdown pre{background:color-mix(in oklab, var(--surface), black 12%);padding:12px;border-radius:10px;overflow:auto;border:1px solid color-mix(in oklab, var(--outline), transparent 50%)}
+.markdown code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+.markdown h1,.markdown h2,.markdown h3{margin:8px 0}
+.markdown p{margin:8px 0}
+.markdown ul{margin:8px 0 8px 18px}

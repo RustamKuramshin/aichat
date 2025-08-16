@@ -1,0 +1,2 @@
+.app{display:flex;height:100vh;width:100vw;overflow:hidden;background:radial-gradient(1200px 800px at 20% -10%,rgba(124,58,237,.15),transparent 60%),radial-gradient(1200px 800px at 120% 10%,rgba(14,165,233,.15),transparent 60%),linear-gradient(180deg,#0b0b10,#0f1117);color:var(--text-primary)}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
