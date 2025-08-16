@@ -1,11 +1,11 @@
-import {useMemo, useRef, useState} from 'react'
+import {useEffect, useMemo, useRef, useState} from 'react'
 import styles from './AppLayout.module.css'
 import {type ChatItem, Sidebar} from './components/Sidebar'
 import {TopBar} from './components/TopBar'
 import {ChatView, type Message} from './components/ChatView'
 import {type Mode, PromptBar} from './components/PromptBar'
 import './theme.css'
-import {createImage, streamChatCompletion} from './lib/api'
+import {createImage, streamChatCompletion, listModels} from './lib/api'
 
 function App() {
     const [chats, setChats] = useState<ChatItem[]>([])
@@ -14,6 +14,32 @@ function App() {
     const [mode, setMode] = useState<Mode>('chat')
     const [loading, setLoading] = useState(false)
     const abortRef = useRef<AbortController | null>(null)
+
+    const [models, setModels] = useState<string[]>([])
+    const [model, setModel] = useState<string>(() => localStorage.getItem('model') || 'gpt-4o-mini')
+
+    useEffect(() => {
+        let cancelled = false
+        ;(async () => {
+            try {
+                const list = await listModels()
+                if (!cancelled) setModels(list)
+                // If current model not in list, set to first available
+                if (!cancelled && list.length && !list.includes(model)) {
+                    setModel(list[0])
+                }
+            } catch {
+                // ignore; fallback will be used
+            }
+        })()
+        return () => {
+            cancelled = true
+        }
+    }, [])
+
+    useEffect(() => {
+        localStorage.setItem('model', model)
+    }, [model])
 
     const activeMessages = useMemo(() => (activeChatId ? messages[activeChatId] ?? [] : []), [messages, activeChatId])
 
@@ -82,7 +108,7 @@ function App() {
             const reader = await streamChatCompletion([...base, ...((messages[id] ?? []).filter((m) => m.role !== 'system')), userMsg].map((m) => ({
                 role: m.role,
                 content: m.content
-            })), {}, ac.signal)
+            })), { model }, ac.signal)
             const assistantId = crypto.randomUUID()
             const am: Message = {id: assistantId, role: 'assistant', content: ''}
             setMessages((m) => ({...m, [id]: [...(m[id] ?? []), am]}))
@@ -122,7 +148,7 @@ function App() {
                 <TopBar onOpenProfile={() => alert('Профиль пользователя (to‑do)')}
                         onOpenSettings={() => alert('Настройки (to‑do)')}/>
                 <ChatView messages={activeMessages}/>
-                <PromptBar mode={mode} onModeChange={setMode} onSend={handleSend} disabled={loading}/>
+                <PromptBar mode={mode} onModeChange={setMode} onSend={handleSend} disabled={loading} models={models} model={model} onModelChange={setModel}/>
             </main>
         </div>
     )

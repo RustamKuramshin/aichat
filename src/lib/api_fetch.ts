@@ -86,3 +86,25 @@ export async function createImage(prompt: string): Promise<string> {
     if (!url) throw new Error('No image URL in response')
     return url
 }
+
+export async function listModels(): Promise<string[]> {
+    const base = import.meta.env.VITE_OPENAI_BASE_URL || 'https://api.openai.com/v1'
+    const apiKey = import.meta.env.VITE_OPENAI_API_KEY
+    if (!apiKey) throw new Error('VITE_OPENAI_API_KEY is not set')
+    const res = await fetch(`${base}/models`, {
+        headers: {
+            Authorization: `Bearer ${apiKey}`,
+        },
+    })
+    if (!res.ok) {
+        const text = await res.text()
+        throw new Error(`Models API error: ${res.status} ${text}`)
+    }
+    const data = await res.json()
+    const ids: string[] = (data?.data ?? [])
+        .map((m: { id: string }) => m.id)
+        .filter((id: string) => /gpt/i.test(id) || id.startsWith('o'))
+        .filter((id: string) => !/embedding|whisper|tts|speech|audio|moderation/i.test(id))
+        .sort((a: string, b: string) => a.localeCompare(b))
+    return ids.length ? ids : ['gpt-4o-mini']
+}

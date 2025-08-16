@@ -71,3 +71,16 @@ export async function createImage(prompt: string): Promise<string> {
     if (!url) throw new Error('No image URL in response')
     return url
 }
+
+export async function listModels(): Promise<string[]> {
+    const client = getClient()
+    const list = await client.models.list()
+    // Filter likely chat models: include ids with 'gpt' or starting with 'o', exclude embeddings/whisper/tts/moderation
+    const ids = list.data
+        .map((m) => m.id)
+        .filter((id) => /gpt/i.test(id) || id.startsWith('o'))
+        .filter((id) => !/embedding|whisper|tts|speech|audio|moderation/i.test(id))
+        .sort((a, b) => a.localeCompare(b))
+    // Fallback to default if none
+    return ids.length ? ids : ['gpt-4o-mini']
+}

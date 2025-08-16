@@ -22,3 +22,8 @@ export function createImage(prompt: string): Promise<string> {
     if (USE_SDK) return sdkImpl.createImage(prompt)
     return fetchImpl.createImage(prompt)
 }
+
+export function listModels(): Promise<string[]> {
+    if (USE_SDK) return sdkImpl.listModels()
+    return fetchImpl.listModels()
+}

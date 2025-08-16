@@ -9,9 +9,12 @@ type PromptBarProps = {
     onModeChange: (mode: Mode) => void
     onSend: (text: string) => void
     disabled?: boolean
+    models?: string[]
+    model?: string
+    onModelChange?: (model: string) => void
 }
 
-export function PromptBar({mode, onModeChange, onSend, disabled}: PromptBarProps) {
+export function PromptBar({mode, onModeChange, onSend, disabled, models, model, onModelChange}: PromptBarProps) {
     const [text, setText] = useState('')
     const [rightShiftDown, setRightShiftDown] = useState(false)
 
@@ -67,6 +70,19 @@ export function PromptBar({mode, onModeChange, onSend, disabled}: PromptBarProps
                         <Image size={16}/>
                         <span>Изображения</span>
                     </button>
+                    {onModelChange && (
+                        <select
+                            value={model || ''}
+                            onChange={(e) => onModelChange(e.target.value)}
+                            disabled={disabled || !models?.length}
+                            style={{marginLeft: 'auto', height: 32, borderRadius: 8, padding: '0 8px'}}
+                            title="Выбор модели OpenAI"
+                        >
+                            {(models && models.length > 0 ? models : ['gpt-4o-mini']).map((m) => (
+                                <option key={m} value={m}>{m}</option>
+                            ))}
+                        </select>
+                    )}
                 </div>
                 <div className={styles.inputArea}>
           <textarea
