@@ -1,5 +1,16 @@
 /* Reset minimal */
-:root{color-scheme:dark light}
-*{box-sizing:border-box}
-html,body,#root{height:100%}
-body{margin:0}
+:root {
+    color-scheme: dark light
+}
+
+* {
+    box-sizing: border-box
+}
+
+html, body, #root {
+    height: 100%
+}
+
+body {
+    margin: 0
+}
