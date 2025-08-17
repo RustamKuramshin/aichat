@@ -151,13 +151,17 @@ function App() {
                 activeChatId={activeChatId}
                 onSelectChat={setActiveChatId}
                 onNewChat={handleNewChat}
-                onOpenSettings={() => alert('Откроются глобальные настройки (to‑do)')}
+                models={models}
+                model={model}
+                onModelChange={setModel}
+                temperature={temperature}
+                onTemperatureChange={setTemperature}
             />
             <main className={styles.main}>
                 <TopBar onOpenProfile={() => alert('Профиль пользователя (to‑do)')}
                         onOpenSettings={() => alert('Настройки (to‑do)')}/>
                 <ChatView messages={activeMessages}/>
-                <PromptBar mode={mode} onModeChange={setMode} onSend={handleSend} disabled={loading} models={models} model={model} onModelChange={setModel} temperature={temperature} onTemperatureChange={setTemperature}/>
+                <PromptBar mode={mode} onModeChange={setMode} onSend={handleSend} disabled={loading} />
             </main>
         </div>
     )

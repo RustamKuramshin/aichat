@@ -12,3 +12,6 @@
 .empty{color:var(--text-secondary);padding:12px;font-size:13px}
 .bottom{padding:12px;border-top:1px solid color-mix(in oklab, var(--outline), transparent 60%)}
 .settings{display:flex;align-items:center;gap:8px;width:100%;justify-content:flex-start;padding:10px 12px;border-radius:12px;border:1px solid color-mix(in oklab, var(--outline), transparent 60%);background:linear-gradient(180deg,color-mix(in oklab, var(--surface), white 3%),color-mix(in oklab, var(--surface), black 4%));color:var(--text-primary)}
+.settingsPanel{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.field{display:flex;flex-direction:column;gap:4px}
+.label{font-size:12px;color:var(--text-secondary)}
