@@ -12,9 +12,11 @@ type PromptBarProps = {
     models?: string[]
     model?: string
     onModelChange?: (model: string) => void
+    temperature?: number
+    onTemperatureChange?: (t: number) => void
 }
 
-export function PromptBar({mode, onModeChange, onSend, disabled, models, model, onModelChange}: PromptBarProps) {
+export function PromptBar({mode, onModeChange, onSend, disabled, models, model, onModelChange, temperature, onTemperatureChange}: PromptBarProps) {
     const [text, setText] = useState('')
     const [rightShiftDown, setRightShiftDown] = useState(false)
 
@@ -81,6 +83,22 @@ export function PromptBar({mode, onModeChange, onSend, disabled, models, model, 
                             {(models && models.length > 0 ? models : ['gpt-4o-mini']).map((m) => (
                                 <option key={m} value={m}>{m}</option>
                             ))}
+                        </select>
+                    )}
+                    {onTemperatureChange && (
+                        <select
+                            value={typeof temperature === 'number' ? temperature.toFixed(1) : '0.7'}
+                            onChange={(e) => onTemperatureChange(parseFloat(e.target.value))}
+                            disabled={disabled}
+                            style={{marginLeft: 8, height: 32, borderRadius: 8, padding: '0 8px'}}
+                            title="Температура (0–1)"
+                        >
+                            {Array.from({length: 11}).map((_, i) => {
+                                const v = (i / 10).toFixed(1)
+                                return (
+                                    <option key={v} value={v}>{`Температура: ${v}`}</option>
+                                )
+                            })}
                         </select>
                     )}
                 </div>

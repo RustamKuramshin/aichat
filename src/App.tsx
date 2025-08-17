@@ -17,6 +17,11 @@ function App() {
 
     const [models, setModels] = useState<string[]>([])
     const [model, setModel] = useState<string>(() => localStorage.getItem('model') || 'gpt-4o-mini')
+    const [temperature, setTemperature] = useState<number>(() => {
+        const saved = localStorage.getItem('temperature')
+        const t = saved != null ? parseFloat(saved) : 0.7
+        return Number.isFinite(t) ? Math.min(1, Math.max(0, t)) : 0.7
+    })
 
     useEffect(() => {
         let cancelled = false
@@ -40,6 +45,10 @@ function App() {
     useEffect(() => {
         localStorage.setItem('model', model)
     }, [model])
+
+    useEffect(() => {
+        localStorage.setItem('temperature', String(temperature))
+    }, [temperature])
 
     const activeMessages = useMemo(() => (activeChatId ? messages[activeChatId] ?? [] : []), [messages, activeChatId])
 
@@ -108,7 +117,7 @@ function App() {
             const reader = await streamChatCompletion([...base, ...((messages[id] ?? []).filter((m) => m.role !== 'system')), userMsg].map((m) => ({
                 role: m.role,
                 content: m.content
-            })), { model }, ac.signal)
+            })), { model, temperature }, ac.signal)
             const assistantId = crypto.randomUUID()
             const am: Message = {id: assistantId, role: 'assistant', content: ''}
             setMessages((m) => ({...m, [id]: [...(m[id] ?? []), am]}))
@@ -148,7 +157,7 @@ function App() {
                 <TopBar onOpenProfile={() => alert('Профиль пользователя (to‑do)')}
                         onOpenSettings={() => alert('Настройки (to‑do)')}/>
                 <ChatView messages={activeMessages}/>
-                <PromptBar mode={mode} onModeChange={setMode} onSend={handleSend} disabled={loading} models={models} model={model} onModelChange={setModel}/>
+                <PromptBar mode={mode} onModeChange={setMode} onSend={handleSend} disabled={loading} models={models} model={model} onModelChange={setModel} temperature={temperature} onTemperatureChange={setTemperature}/>
             </main>
         </div>
     )
